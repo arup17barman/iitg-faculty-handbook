@@ -1,0 +1,801 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Faculty Handbook | IIT Guwahati</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fa;
+    color: #222;
+}
+
+/* INSTITUTE HEADER */
+
+.header {
+    background: white;
+    min-height: 145px;
+    padding: 15px 35px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    border-bottom: 3px solid #123e69;
+}
+
+.logo {
+    width: 135px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 120px;
+    height: 105px;
+    object-fit: contain;
+}
+
+.institute-name {
+    color: #123e69;
+}
+
+.institute-name h1 {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.institute-name p {
+    font-size: 19px;
+}
+
+/* HANDBOOK TITLE */
+
+.title-bar {
+    background: #073b6c;
+    color: white;
+    padding: 18px 32px;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* MAIN LAYOUT */
+
+.container {
+    display: flex;
+    height: calc(100vh - 200px);
+    min-height: 500px;
+}
+
+/* LEFT SIDEBAR */
+
+.sidebar {
+    width: 320px;
+    min-width: 280px;
+    background: white;
+    border-right: 2px solid #d5dce5;
+    padding: 18px 14px;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    font-size: 22px;
+    color: #123e69;
+    margin-bottom: 18px;
+}
+
+.search {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+/* CHAPTERS */
+
+.chapter {
+    margin-bottom: 8px;
+}
+
+.chapter-title {
+    padding: 12px 8px;
+    cursor: pointer;
+    color: #123e69;
+    font-weight: bold;
+    font-size: 15px;
+    border-radius: 5px;
+    line-height: 1.4;
+}
+
+.chapter-title:hover {
+    background: #edf3fa;
+}
+
+.arrow {
+    display: inline-block;
+    width: 22px;
+}
+
+/* SECTIONS */
+
+.sections {
+    display: none;
+    padding-left: 18px;
+}
+
+.sections.show {
+    display: block;
+}
+
+.section {
+    padding: 10px 9px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 5px;
+    margin-bottom: 3px;
+    line-height: 1.5;
+}
+
+.section:hover {
+    background: #edf3fa;
+}
+
+.section.active {
+    background: #d6eaff;
+    color: #073b6c;
+    font-weight: bold;
+    border-left: 3px solid #1765a5;
+}
+
+/* RIGHT CONTENT */
+
+.content {
+    flex: 1;
+    min-width: 0;
+    background: white;
+    padding: 35px 45px;
+    overflow-y: auto;
+}
+
+.breadcrumb {
+    background: #edf1f6;
+    padding: 13px 18px;
+    margin-bottom: 32px;
+    color: #526579;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.content h1 {
+    color: #123e69;
+    font-size: 31px;
+    border-bottom: 2px solid #1b65a5;
+    padding-bottom: 13px;
+    margin-bottom: 28px;
+}
+
+.content h2 {
+    color: #123e69;
+    font-size: 24px;
+    margin-top: 28px;
+    margin-bottom: 15px;
+}
+
+.content h3 {
+    color: #315c82;
+    font-size: 19px;
+    margin-top: 22px;
+    margin-bottom: 12px;
+}
+
+.content p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+    text-align: justify;
+}
+
+.content ul,
+.content ol {
+    padding-left: 28px;
+    line-height: 1.9;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.content th,
+.content td {
+    border: 1px solid #d5dce5;
+    padding: 12px;
+    text-align: left;
+}
+
+.content th {
+    background: #eaf1f8;
+    color: #123e69;
+}
+
+/* MOBILE VIEW */
+
+@media (max-width: 700px) {
+
+    .header {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .logo {
+        width: 75px;
+        height: 75px;
+    }
+
+    .logo img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .institute-name h1 {
+        font-size: 17px;
+    }
+
+    .institute-name p {
+        font-size: 12px;
+    }
+
+    .title-bar {
+        font-size: 23px;
+        padding: 15px;
+    }
+
+    .container {
+        height: auto;
+        min-height: 500px;
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        max-height: 350px;
+        border-right: none;
+        border-bottom: 2px solid #ddd;
+    }
+
+    .content {
+        padding: 22px 18px;
+        min-height: 450px;
+    }
+
+    .content h1 {
+        font-size: 25px;
+    }
+
+    .content h2 {
+        font-size: 21px;
+    }
+
+    .content p {
+        font-size: 15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- IIT GUWAHATI HEADER -->
+
+<header class="header">
+
+    <div class="logo">
+    <img
+        src="iitg-logo.svg"
+        alt="IIT Guwahati Logo"
+        style="width:120px; height:105px; object-fit:contain;"
+    >
+</div>
+    <div class="institute-name">
+
+        <h1>भारतीय प्रौद्योगिकी संस्थान गुवाहाटी</h1>
+
+        <p>Indian Institute of Technology Guwahati</p>
+
+    </div>
+
+</header>
+
+<!-- HANDBOOK TITLE -->
+
+<div class="title-bar">
+    Faculty Handbook
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div class="container">
+
+    <!-- LEFT CONTENTS PANEL -->
+
+    <aside class="sidebar">
+
+        <h2>Contents</h2>
+
+        <input
+            type="text"
+            class="search"
+            id="searchBox"
+            placeholder="Search handbook..."
+            oninput="searchSections()"
+        >
+
+        <div id="navigation"></div>
+
+    </aside>
+
+    <!-- RIGHT READING PANEL -->
+
+    <main class="content">
+
+        <div class="breadcrumb" id="breadcrumb">
+            Home / Faculty Handbook
+        </div>
+
+        <div id="pageContent">
+
+            <h1>Welcome to the Faculty Handbook</h1>
+
+            <p>
+                Welcome to the Faculty Handbook of the
+                Indian Institute of Technology Guwahati.
+            </p>
+
+            <p>
+                This handbook provides information on
+                institutional policies, administrative
+                procedures, academic responsibilities,
+                research support and various facilities
+                available to faculty members.
+            </p>
+
+            <h2>How to use this handbook</h2>
+
+            <p>
+                Select a chapter or section from the
+                navigation panel on the left to view
+                the corresponding information.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+/* HANDBOOK CONTENT */
+
+const handbook = [
+
+{
+chapter: "Chapter 1 - Introduction",
+
+sections: [
+
+{
+title: "1.1 About IIT Guwahati",
+
+content: `
+<h1>1.1 About IIT Guwahati</h1>
+
+<p>
+The Indian Institute of Technology Guwahati is one of
+India's premier institutions of higher education and research.
+</p>
+
+<h2>1.1.1 Our Vision</h2>
+
+<p>
+To be a globally recognized institution for knowledge
+creation and innovation.
+</p>
+
+<h2>1.1.2 Our Mission</h2>
+
+<ul>
+<li>Provide high-quality education.</li>
+<li>Promote frontier research.</li>
+<li>Contribute to society through technology.</li>
+</ul>
+`
+},
+
+{
+title: "1.2 Vision and Mission",
+
+content: `
+<h1>1.2 Vision and Mission</h1>
+
+<h2>Vision</h2>
+
+<p>
+To achieve excellence in education, research and innovation.
+</p>
+
+<h2>Mission</h2>
+
+<p>
+To create knowledge and develop solutions for society.
+</p>
+`
+},
+
+{
+title: "1.3 Academic Structure",
+
+content: `
+<h1>1.3 Academic Structure</h1>
+
+<p>
+Information about the academic structure, departments,
+centres and schools of IIT Guwahati.
+</p>
+`
+}
+
+]
+},
+
+{
+chapter: "Chapter 2 - Faculty Appointments",
+
+sections: [
+
+{
+title: "2.1 Recruitment Process",
+
+content: `
+<h1>2.1 Recruitment Process</h1>
+
+<p>
+Information regarding faculty recruitment, eligibility,
+application procedures and selection processes.
+</p>
+`
+},
+
+{
+title: "2.2 Probation and Confirmation",
+
+content: `
+<h1>2.2 Probation and Confirmation</h1>
+
+<p>
+Details regarding probation, performance assessment
+and confirmation of faculty.
+</p>
+`
+},
+
+{
+title: "2.3 Career Advancement",
+
+content: `
+<h1>2.3 Career Advancement</h1>
+
+<p>
+Information about faculty promotions, career progression
+and associated rules.
+</p>
+`
+}
+
+]
+},
+
+{
+chapter: "Chapter 3 - Teaching and Learning",
+
+sections: [
+
+{
+title: "3.1 Course Allocation",
+
+content: `
+<h1>3.1 Course Allocation</h1>
+
+<p>
+Details regarding course allocation, teaching
+responsibilities and workload.
+</p>
+`
+},
+
+{
+title: "3.2 Teaching Evaluation",
+
+content: `
+<h1>3.2 Teaching Evaluation</h1>
+
+<p>
+Information on teaching evaluation and feedback mechanisms.
+</p>
+`
+},
+
+{
+title: "3.3 Academic Calendar",
+
+content: `
+<h1>3.3 Academic Calendar</h1>
+
+<p>
+Academic calendar and important academic dates.
+</p>
+`
+}
+
+]
+},
+
+{
+chapter: "Chapter 4 - Research and Innovation",
+
+sections: [
+
+{
+title: "4.1 Research Support",
+
+content: `
+<h1>4.1 Research Support</h1>
+
+<p>
+Information on research grants, institutional support
+and facilities.
+</p>
+`
+},
+
+{
+title: "4.2 Sponsored Projects",
+
+content: `
+<h1>4.2 Sponsored Projects</h1>
+
+<p>
+Information on sponsored research projects
+and consultancy activities.
+</p>
+`
+},
+
+{
+title: "4.3 Intellectual Property",
+
+content: `
+<h1>4.3 Intellectual Property</h1>
+
+<p>
+Information on patents, copyrights and
+intellectual property policies.
+</p>
+`
+}
+
+]
+},
+
+{
+chapter: "Chapter 5 - Institute Administration",
+
+sections: [
+
+{
+title: "5.1 Leave Rules",
+
+content: `
+<h1>5.1 Leave Rules</h1>
+
+<p>
+Information on leave rules and procedures.
+</p>
+`
+},
+
+{
+title: "5.2 Financial Matters",
+
+content: `
+<h1>5.2 Financial Matters</h1>
+
+<p>
+Information on financial procedures and entitlements.
+</p>
+`
+},
+
+{
+title: "5.3 Travel and Reimbursement",
+
+content: `
+<h1>5.3 Travel and Reimbursement</h1>
+
+<p>
+Information on official travel and reimbursement.
+</p>
+`
+}
+
+]
+}
+
+];
+
+
+/* CREATE NAVIGATION */
+
+const navigation = document.getElementById("navigation");
+
+function createNavigation() {
+
+    navigation.innerHTML = "";
+
+    handbook.forEach((chapter, ci) => {
+
+        const chapterDiv = document.createElement("div");
+        chapterDiv.className = "chapter";
+
+        const title = document.createElement("div");
+        title.className = "chapter-title";
+
+        title.innerHTML =
+            `<span class="arrow">▶</span>${chapter.chapter}`;
+
+        const sectionsDiv = document.createElement("div");
+        sectionsDiv.className = "sections";
+
+        title.onclick = () => {
+
+            sectionsDiv.classList.toggle("show");
+
+            title.querySelector(".arrow").textContent =
+                sectionsDiv.classList.contains("show") ? "▼" : "▶";
+
+        };
+
+        chapter.sections.forEach((section, si) => {
+
+            const item = document.createElement("div");
+            item.className = "section";
+            item.textContent = section.title;
+
+            item.onclick = () => {
+
+                document.querySelectorAll(".section")
+                    .forEach(el => el.classList.remove("active"));
+
+                item.classList.add("active");
+
+                showContent(ci, si);
+
+            };
+
+            sectionsDiv.appendChild(item);
+
+        });
+
+        chapterDiv.appendChild(title);
+        chapterDiv.appendChild(sectionsDiv);
+        navigation.appendChild(chapterDiv);
+
+    });
+
+}
+
+
+/* DISPLAY CONTENT */
+
+function showContent(ci, si) {
+
+    const chapter = handbook[ci];
+    const section = chapter.sections[si];
+
+    document.getElementById("pageContent").innerHTML =
+        section.content;
+
+    document.getElementById("breadcrumb").textContent =
+        "Home / Faculty Handbook / " +
+        chapter.chapter + " / " + section.title;
+
+    const chapterDiv = navigation.children[ci];
+
+    chapterDiv.querySelector(".sections").classList.add("show");
+    chapterDiv.querySelector(".arrow").textContent = "▼";
+
+    document.querySelector(".content").scrollTop = 0;
+
+}
+
+
+/* SEARCH CONTENT */
+
+function searchSections() {
+
+    const query = document.getElementById("searchBox")
+        .value.toLowerCase().trim();
+
+    handbook.forEach((chapter, ci) => {
+
+        const chapterDiv = navigation.children[ci];
+
+        const sectionsDiv =
+            chapterDiv.querySelector(".sections");
+
+        let found = false;
+
+        chapter.sections.forEach((section, si) => {
+
+            const item = sectionsDiv.children[si];
+
+            const match =
+                section.title.toLowerCase().includes(query) ||
+                chapter.chapter.toLowerCase().includes(query) ||
+                section.content.toLowerCase().includes(query);
+
+            item.style.display = match ? "block" : "none";
+
+            if (match) found = true;
+
+        });
+
+        chapterDiv.style.display = found ? "block" : "none";
+
+        if (query && found) {
+
+            sectionsDiv.classList.add("show");
+
+            chapterDiv.querySelector(".arrow").textContent = "▼";
+
+        } else if (!query) {
+
+            sectionsDiv.classList.remove("show");
+
+            chapterDiv.querySelector(".arrow").textContent = "▶";
+
+        }
+
+    });
+
+}
+
+
+/* START WEBSITE */
+
+createNavigation();
+
+</script>
+
+</body>
+</html>
